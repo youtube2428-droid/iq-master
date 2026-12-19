@@ -1,0 +1,169 @@
+[19.12.2026 23:41] Mustafo: <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b14">
+<title>IQ Master</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b14;color:#fff;font-family:Arial,sans-serif}
+.app{max-width:480px;margin:auto;padding:24px 18px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:35px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}
+.brain{background:#282044;padding:12px;border-radius:14px;font-size:24px}
+.premium{background:#33264c;color:#d6bcff;padding:8px 12px;border-radius:20px;font-size:12px}
+.hero{background:linear-gradient(145deg,#251b45,#17152a);border:1px solid #49336e;border-radius:24px;padding:25px 20px;margin-bottom:20px}
+.tag{color:#c4a8ff;font-size:12px;letter-spacing:2px}
+h1{font-size:31px;line-height:1.2;margin:14px 0}
+p{color:#aaa8bc;line-height:1.5}
+button{border:0;cursor:pointer;font-weight:bold}
+.mainbtn{width:100%;padding:16px;background:#8257ed;color:white;border-radius:14px;font-size:16px;margin-top:12px}
+.mainbtn:active{transform:scale(.98)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.card{background:#171725;border:1px solid #29283c;border-radius:18px;padding:18px}
+.card .emoji{font-size:27px}
+.card h3{margin:12px 0 5px;font-size:16px}
+.card p{font-size:12px;margin:0}
+.section{margin-top:28px}
+.section h2{font-size:20px}
+.info{background:#171725;padding:16px;border-radius:15px;margin:12px 0;color:#c9c6d8;font-size:14px}
+.screen{display:none}
+.back{background:#252438;color:#ddd;padding:10px 15px;border-radius:10px;margin-bottom:25px}
+.question{font-size:22px;line-height:1.4;margin:25px 0}
+.option{width:100%;padding:16px;text-align:left;margin:7px 0;background:#191927;border:1px solid #333149;color:white;border-radius:13px;font-size:15px}
+.option.selected{background:#39275e;border-color:#9b70ff}
+.progress{height:6px;background:#29283a;border-radius:9px;overflow:hidden}
+.bar{height:100%;background:#9467fa;width:0}
+.small{font-size:12px;color:#aaa8bc}
+.result{text-align:center;padding:30px 12px}
+.score{font-size:65px;font-weight:800;color:#c3a5ff;margin:20px}
+footer{text-align:center;color:#77758b;font-size:11px;margin-top:35px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo"><span class="brain">🧠</span> IQ MASTER</div>
+ <span class="premium">✦ PREMIUM</span>
+</header>
+
+<div id="home">
+ <div class="hero">
+  <div class="tag">TRAIN YOUR MIND</div>
+  <h1>Проверь свои<br>умственные способности</h1>
+  <p>Решай интересные задачи, тренируй логику и узнавай свои результаты.</p>
+  <button class="mainbtn" onclick="startTest()">Начать тест →</button>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="emoji">🧩</div><h3>IQ тест</h3><p>Логические задания</p></div>
+  <div class="card"><div class="emoji">👑</div><h3>Premium</h3><p>Больше возможностей</p></div>
+  <div class="card"><div class="emoji">📊</div><h3>Результаты</h3><p>Твой прогресс</p></div>
+  <div class="card"><div class="emoji">⚡</div><h3>Тренировка</h3><p>Развивай мышление</p></div>
+ </div>
+ <div class="section">
+  <h2>О приложении</h2>
+  <div class="info">🎯 10 интересных логических вопросов</div>
+  <div class="info">⏱️ Примерно 5 минут на прохождение</div>
+  <div class="info">🏆 Результат после завершения</div>
+ </div>
+ <button class="mainbtn" onclick="showPremium()">Открыть Premium 👑</button>
+</div>
+
+<div id="quiz" class="screen">
+ <button class="back" onclick="goHome()">← Назад</button>
+ <div class="small" id="counter">Вопрос 1 из 10</div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <h2 class="question" id="question"></h2>
+ <div id="options"></div>
+ <button class="mainbtn" id="next" onclick="nextQuestion()" disabled>Следующий вопрос →</button>
+</div>
+[19.12.2026 23:41] Mustafo: <div id="result" class="screen">
+ <div class="result">
+  <div style="font-size:55px">🏆</div>
+  <h1>Тест завершён!</h1>
+  <div class="score" id="score">0/10</div>
+  <h2 id="message">Хорошая работа!</h2>
+  <p>Это результат тренировочного теста, а не официальный показатель IQ.</p>
+  <button class="mainbtn" onclick="startTest()">Пройти ещё раз</button>
+  <button class="mainbtn" style="background:#242238" onclick="goHome()">На главную</button>
+ </div>
+</div>
+
+<div id="premiumScreen" class="screen">
+ <button class="back" onclick="goHome()">← Назад</button>
+ <div class="hero">
+  <div class="tag">IQ MASTER PREMIUM</div>
+  <h1>👑 Открой больше возможностей</h1>
+  <p>Больше заданий, подробная статистика и новые тренировки.</p>
+ </div>
+ <div class="info">✓ Полные тесты</div>
+ <div class="info">✓ Дополнительные задания</div>
+ <div class="info">✓ История результатов</div>
+ <div class="info">✓ Подробная статистика</div>
+ <p class="small">Платёжная система пока не подключена. Покупка сейчас недоступна.</p>
+</div>
+
+<footer>IQ MASTER • Тренируй свой ум каждый день</footer>
+</div>
+
+<script>
+const questions=[
+ {q:"Какое число следующее: 2, 4, 8, 16, ?",a:["18","24","32","36"],c:2},
+ {q:"Что лишнее?",a:["Яблоко","Банан","Морковь","Апельсин"],c:2},
+ {q:"5, 10, 15, 20, ?",a:["22","25","30","35"],c:1},
+ {q:"Если все кошки — животные, то кошка является...",a:["Растением","Животным","Птицей","Рыбой"],c:1},
+ {q:"Какое число пропущено: 3, 6, 9, ?, 15",a:["10","11","12","13"],c:2},
+ {q:"У Пети 3 яблока. Он получил ещё 4. Сколько стало?",a:["5","6","7","8"],c:2},
+ {q:"Какое слово не подходит?",a:["Стол","Стул","Шкаф","Солнце"],c:3},
+ {q:"12 разделить на 3 и умножить на 2. Сколько?",a:["4","6","8","10"],c:2},
+ {q:"Какое число больше?",a:["0.5","0.25","0.75","0.1"],c:2},
+ {q:"Продолжи ряд: 1, 4, 9, 16, ?",a:["20","24","25","36"],c:2}
+];
+let index=0,correct=0,selected=-1;
+function show(id){
+ ["home","quiz","result","premiumScreen"].forEach(x=>document.getElementById(x).style.display=x===id?"block":"none");
+}
+function goHome(){show("home")}
+function showPremium(){show("premiumScreen")}
+function startTest(){
+ index=0;correct=0;show("quiz");render();
+}
+function render(){
+ selected=-1;
+ let q=questions[index];
+ document.getElementById("counter").textContent="Вопрос "+(index+1)+" из "+questions.length;
+ document.getElementById("bar").style.width=(index/questions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("options").innerHTML="";
+ q.a.forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="option";b.textContent=answer;
+  b.onclick=()=>choose(i,b);
+  document.getElementById("options").appendChild(b);
+ });
+ document.getElementById("next").disabled=true;
+}
+function choose(i,b){
+ selected=i;
+ document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+ b.classList.add("selected");
+ document.getElementById("next").disabled=false;
+}
+function nextQuestion(){
+ if(selected<0)return;
+ if(selected===questions[index].c)correct++;
+ index++;
+ if(index<questions.length)render();
+ else finish();
+}
+function finish(){
+ show("result");
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("score").textContent=correct+"/10";
+ document.getElementById("message").textContent=
+ correct>=8?"Отличный результат! 🌟":correct>=5?"Хорошая работа! 👍":"Продолжай тренироваться! 💪";
+}
+</script>
+</body>
+</html>
